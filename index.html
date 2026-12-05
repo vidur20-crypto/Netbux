@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>netbux — event day</title>
+<style>
+:root{color-scheme:light;--bg:#F7F1E8;--card:#fff;--ink:#131005;--mute:#5d5440;--pri:#804B05;--dk:#4F4315;--acc:#581301;--neu:#E1C8B4;--line:#E1C8B4;--hi:#804B05;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#131005;--card:#1d1809;--ink:#F7F1E8;--mute:#c9b9a3;--line:#3a3220;--hi:#E1C8B4}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#131005;--card:#1d1809;--ink:#F7F1E8;--mute:#c9b9a3;--line:#3a3220;--hi:#E1C8B4}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.5;min-height:100vh}
+.app{max-width:520px;margin:0 auto;padding:0 18px 40px}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 14px}
+.logo{font-family:Georgia,"Times New Roman",serif;font-weight:700;font-size:26px;letter-spacing:-.5px;color:var(--hi)}
+.live{font-size:12px;font-weight:700;letter-spacing:1px;color:var(--acc);background:var(--neu);padding:5px 11px;border-radius:99px}
+.live::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:7px}
+h1,h2,h3{font-family:Georgia,"Times New Roman",serif;margin:0;letter-spacing:-.3px}
+.login{padding-top:40px;text-align:center}
+.login h1{font-size:36px;line-height:1.1;margin-bottom:10px}
+.login p{color:var(--mute);margin:0 0 26px}
+.in{width:100%;font:700 34px/1 Georgia,serif;letter-spacing:14px;text-align:center;padding:16px 0 16px 14px;border:2px solid var(--pri);border-radius:14px;background:var(--card);color:var(--ink)}
+.in:focus{outline:3px solid var(--neu)}
+.btn{display:block;width:100%;margin-top:14px;padding:14px;border:0;border-radius:12px;background:var(--pri);color:#F7F1E8;font:700 16px inherit;font-family:inherit;cursor:pointer}
+.btn.sm{display:inline-block;width:auto;margin:0;padding:10px 16px;font-size:14px}
+.btn.ghost{background:transparent;color:var(--hi);border:1px solid var(--line)}
+.err{color:var(--acc);font-size:14px;min-height:20px;margin-top:10px}
+:root[data-theme="dark"] .err{color:#e8a08a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .err{color:#e8a08a}}
+.hint{font-size:13px;color:var(--mute);margin-top:18px}
+.tabs{display:flex;gap:6px;background:var(--neu);padding:5px;border-radius:12px;margin-bottom:18px}
+.tabs button{flex:1;border:0;background:transparent;padding:10px 0;border-radius:8px;font:600 14px inherit;font-family:inherit;color:#4F4315;cursor:pointer}
+.tabs button.on{background:var(--pri);color:#F7F1E8}
+.hello{margin:4px 0 16px}.hello h2{font-size:26px}.hello p{color:var(--mute);margin:4px 0 0;font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px}
+.slot{display:flex;justify-content:space-between;font-size:13px;font-weight:700;color:var(--hi);letter-spacing:.5px}
+.card h3{font-size:22px;margin:10px 0 2px}
+.role{color:var(--mute);font-size:14px;margin-bottom:12px}
+.why{font-size:14px;border-left:3px solid var(--pri);padding-left:10px;margin:0 0 12px}
+.mis{background:var(--bg);border-radius:10px;padding:12px;font-size:14px;margin-bottom:14px}
+.mis b{display:block;font-size:11px;letter-spacing:1px;color:var(--acc);margin-bottom:3px}
+:root[data-theme="dark"] .mis b{color:#e8a08a}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .mis b{color:#e8a08a}}
+.ok{color:var(--hi);font-weight:700;font-size:14px}
+.row{display:flex;gap:8px;margin-top:12px}
+.row .in{font-size:22px;letter-spacing:8px;padding:10px 0 10px 8px;border-width:1px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{background:var(--neu);color:#4F4315;border-radius:99px;padding:4px 12px;font-size:13px;font-weight:600}
+.big{text-align:center;padding:30px 18px}
+.big .num{font:700 64px/1 Georgia,serif;letter-spacing:14px;padding-left:14px;color:var(--hi);margin:14px 0}
+.big p{color:var(--mute);font-size:14px;margin:0}
+.stats{display:flex;gap:10px;margin-top:14px}.stats div{flex:1;background:var(--bg);border-radius:12px;padding:12px;text-align:center}
+.stats b{display:block;font:700 26px Georgia,serif;color:var(--hi)}.stats span{font-size:12px;color:var(--mute)}
+.modal{position:fixed;inset:0;background:rgba(19,16,5,.6);display:flex;align-items:flex-end;justify-content:center;padding:16px;z-index:20}
+.sheet{background:var(--card);border-radius:20px;padding:22px;width:100%;max-width:480px}
+.sheet h3{font-size:22px;margin-bottom:4px}.sheet p{margin:0 0 14px;color:var(--mute);font-size:14px}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;margin-bottom:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;font:600 15px inherit;font-family:inherit;cursor:pointer}
+.opt:hover{border-color:var(--pri)}
+.out{text-align:center;margin-top:10px}.out button{background:none;border:0;color:var(--mute);font:14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="logo">netbux</div><div class="live">EVENT DAY</div></header>
+<main id="main"></main>
+</div>
+<div id="modal"></div>
+<script>
+var P={
+"2824":{n:"Aarav Menon",r:"BBA · Product & strategy",s:["Product","Strategy","Fintech"],g:"Looking for a cofounder"},
+"1107":{n:"Diya Nair",r:"B.Des · Interaction design",s:["UI design","Research","Branding"],g:"Looking for a cofounder"},
+"3391":{n:"Kabir Shah",r:"B.Tech · Computer science",s:["Backend","AI/ML","Automation"],g:"Looking for an internship"},
+"4256":{n:"Ishita Rao",r:"BA Economics · Finance",s:["Equity research","Markets","Writing"],g:"Looking to learn"},
+"5082":{n:"Rohan Iyer",r:"BBA · Marketing",s:["Growth","Social media","Events"],g:"Looking for a cofounder"},
+"6714":{n:"Meera Joshi",r:"B.Com · Startups",s:["Sales","Operations","Community"],g:"Looking for mentors"}};
+var M=[
+{a:"2824",b:"1107",why:"Product thinking meets interaction design, and you both want to build something of your own.",zone:"Courtyard B",slot:"4:30 – 4:55 PM",mis:"Swap the one app you couldn’t live without, then explain what you’d change about it."},
+{a:"2824",b:"3391",why:"Aarav has the product ideas and Kabir has the automation skills to prototype them.",zone:"Food Court",slot:"5:15 – 5:40 PM",mis:"Pitch each other a startup idea in 60 seconds. The other person has to find one flaw."},
+{a:"1107",b:"4256",why:"Design and finance rarely meet. You both said you like explaining complicated things simply.",zone:"Main Lawn",slot:"4:00 – 4:25 PM",mis:"Explain your favourite topic to each other as if you were talking to a ten-year-old."},
+{a:"3391",b:"5082",why:"Building and distribution: a classic pairing, and you share an interest in student products.",zone:"Courtyard B",slot:"3:30 – 3:55 PM",mis:"Name a product you think is badly marketed and fix its tagline together."},
+{a:"4256",b:"6714",why:"Both curious about how startups get funded, from the markets side and the operations side.",zone:"Main Lawn",slot:"5:00 – 5:25 PM",mis:"Each share one thing you learned this month that surprised you."},
+{a:"5082",b:"6714",why:"Events and community are your shared strength. Compare notes on what makes a crowd show up.",zone:"Food Court",slot:"4:45 – 5:10 PM",mis:"Plan the perfect 10-person event in two minutes, with a budget of ₹5,000."}];
+var R=["Solid connection","Good conversation","Didn’t click","Better over LinkedIn"];
+var S={me:null,tab:"m",ok:{},rate:{},open:null,err:""};
+try{var sv=JSON.parse(localStorage.getItem("nb")||"null");if(sv){S.me=sv.me||null;S.ok=sv.ok||{};S.rate=sv.rate||{}}}catch(e){}
+function save(){try{localStorage.setItem("nb",JSON.stringify({me:S.me,ok:S.ok,rate:S.rate}))}catch(e){}}
+function key(m){return m.a+"-"+m.b}
+function mine(){return M.filter(function(m){return m.a===S.me||m.b===S.me})}
+function other(m){return m.a===S.me?m.b:m.a}
+function $(id){return document.getElementById(id)}
+function login(){
+ $("main").innerHTML='<div class="login"><h1>Welcome. Ready to meet your people?</h1><p>Enter the 4-digit code from your registration to see today’s missions.</p>'+
+ '<input id="c" class="in" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Your 4-digit code"><div class="err" id="e"></div>'+
+ '<button class="btn" id="go">Find my missions</button><div class="hint">Demo codes: 2824, 1107, 3391, 4256, 5082, 6714</div></div>';
+ function go(){var v=$("c").value.trim();if(P[v]){S.me=v;S.tab="m";save();render()}else{$("e").textContent="We couldn’t find that code. Check your registration message."}}
+ $("go").onclick=go;$("c").onkeydown=function(e){if(e.key==="Enter")go()};
+}
+function render(){
+ if(!S.me){login();return}
+ var p=P[S.me],ms=mine(),done=ms.filter(function(m){return S.ok[key(m)]}).length;
+ var h='<div class="hello"><h2>Hi, '+p.n.split(" ")[0]+'</h2><p>'+ms.length+' meetings lined up today.</p></div>'+
+ '<div class="tabs"><button data-t="m" class="'+(S.tab==="m"?"on":"")+'">Missions</button><button data-t="c" class="'+(S.tab==="c"?"on":"")+'">My code</button><button data-t="p" class="'+(S.tab==="p"?"on":"")+'">Profile</button></div>';
+ if(S.tab==="m"){
+  ms.forEach(function(m){var k=key(m),q=P[other(m)];
+   h+='<div class="card"><div class="slot"><span>'+m.slot+'</span><span>'+m.zone+'</span></div><h3>'+q.n+'</h3><div class="role">'+q.r+'</div><p class="why">'+m.why+'</p><div class="mis"><b>SURPRISE MISSION</b>'+m.mis+'</div>';
+   if(S.ok[k]){h+='<div class="ok">✓ Confirmed'+(S.rate[k]?' · '+S.rate[k]:'')+'</div>'+(S.rate[k]?'':'<div class="row"><button class="btn sm ghost" data-r="'+k+'">Rate this meeting</button></div>')}
+   else if(S.open===k){h+='<div style="font-size:14px;color:var(--mute)">Ask '+q.n.split(" ")[0]+' for their code and enter it here.</div><div class="row"><input class="in" id="pc" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Their code"><button class="btn sm" data-v="'+k+'">Confirm</button></div><div class="err">'+S.err+'</div>'}
+   else{h+='<button class="btn sm" data-o="'+k+'">We met. Confirm</button>'}
+   h+='</div>'});
+ }
+ if(S.tab==="c")h+='<div class="card big"><p>YOUR CODE</p><div class="num">'+S.me+'</div><p>Share it only once you’ve met in person. It’s how your meeting gets confirmed.</p></div>';
+ if(S.tab==="p")h+='<div class="card"><h3>'+p.n+'</h3><div class="role">'+p.r+'</div><div class="chips">'+p.s.map(function(x){return'<span class="chip">'+x+'</span>'}).join("")+'</div><p style="margin:14px 0 0;font-size:14px;color:var(--mute)">'+p.g+'</p><div class="stats"><div><b>'+ms.length+'</b><span>Matches</span></div><div><b>'+done+'</b><span>Confirmed</span></div></div></div>';
+ h+='<div class="out"><button id="so">Not you? Switch code</button></div>';
+ $("main").innerHTML=h;
+ document.querySelectorAll("[data-t]").forEach(function(b){b.onclick=function(){S.tab=b.dataset.t;S.open=null;S.err="";render()}});
+ document.querySelectorAll("[data-o]").forEach(function(b){b.onclick=function(){S.open=b.dataset.o;S.err="";render()}});
+ document.querySelectorAll("[data-v]").forEach(function(b){b.onclick=function(){
+  var m=M.filter(function(x){return key(x)===b.dataset.v})[0],v=$("pc").value.trim();
+  if(v===other(m)){S.ok[b.dataset.v]=true;S.open=null;S.err="";save();render();rate(b.dataset.v)}else{S.err="That code doesn’t match. Double-check with them.";render()}}});
+ document.querySelectorAll("[data-r]").forEach(function(b){b.onclick=function(){rate(b.dataset.r)}});
+ $("so").onclick=function(){S.me=null;save();render()};
+}
+function rate(k){
+ var m=M.filter(function(x){return key(x)===k})[0],q=P[other(m)];
+ $("modal").innerHTML='<div class="modal"><div class="sheet"><h3>How was it?</h3><p>Your meeting with '+q.n+' is confirmed. Rate it to sharpen your next matches.</p>'+
+ R.map(function(r,i){return'<button class="opt" data-i="'+i+'">'+r+'</button>'}).join("")+'<div class="out"><button id="sk">Skip for now</button></div></div></div>';
+ document.querySelectorAll("[data-i]").forEach(function(b){b.onclick=function(){S.rate[k]=R[+b.dataset.i];save();$("modal").innerHTML="";render()}});
+ $("sk").onclick=function(){$("modal").innerHTML=""};
+}
+render();
+</script>
+</body>
+</html>
