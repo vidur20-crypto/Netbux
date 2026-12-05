@@ -92,7 +92,7 @@ function $(id){return document.getElementById(id)}
 function login(){
  $("main").innerHTML='<div class="login"><h1>Welcome. Ready to meet your people?</h1><p>Enter the 4-digit code from your registration to see today’s missions.</p>'+
  '<input id="c" class="in" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="Your 4-digit code"><div class="err" id="e"></div>'+
- '<button class="btn" id="go">Find my missions</button><div class="hint">Demo codes: 2824, 1107, 3391, 4256, 5082, 6714</div></div>';
+ '<button class="btn" id="go">Find my missions</button><div class="hint">Codes: 2824, 1107, 3391, 4256, 5082, 6714</div></div>';
  function go(){var v=$("c").value.trim();if(P[v]){S.me=v;S.tab="m";save();render()}else{$("e").textContent="We couldn’t find that code. Check your registration message."}}
  $("go").onclick=go;$("c").onkeydown=function(e){if(e.key==="Enter")go()};
 }
